@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roots — Right From The Origin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFFFF;
+    --cream-2:#E6F5F0;
+    --rose:#C97B5D;
+    --rose-deep:#A8603F;
+    --sage:#009B77;
+    --sage-deep:#00795D;
+    --turmeric:#D6A339;
+    --charcoal:#1F2E29;
+    --line: rgba(0,155,119,0.16);
+    --max:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Karla', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'Karla',sans-serif;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px; border-radius:100px;
+    font-weight:600; font-size:14.5px; cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn:focus-visible{outline:2px solid var(--sage-deep); outline-offset:3px;}
+  .btn-primary{background:var(--sage); color:var(--cream);}
+  .btn-primary:hover{background:var(--sage-deep);}
+  .btn-ghost{background:transparent; border-color:var(--charcoal); color:var(--charcoal);}
+  .btn-ghost:hover{background:var(--charcoal); color:var(--cream);}
+
+  /* Announcement */
+  .announce{
+    background:var(--sage-deep); color:var(--cream);
+    text-align:center; font-size:13.5px; font-weight:600;
+    padding:10px 16px;
+  }
+  .announce a{border-bottom:1px solid rgba(245,234,214,.5); padding-bottom:1px;}
+
+  /* Header */
+  header{position:sticky; top:0; z-index:50; background:var(--cream); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:var(--max); margin:0 auto;}
+  .logo{font-family:'Fraunces',serif; font-size:24px; font-weight:700; display:flex; align-items:center; gap:10px;}
+  .logo svg{width:30px;height:30px;}
+  .nav-links{display:flex; gap:34px; list-style:none; margin:0; padding:0; font-size:14.5px; font-weight:600;}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{content:''; position:absolute; left:0; bottom:0; height:2px; width:0; background:var(--turmeric); transition:width .2s ease; border-radius:2px;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:20px;}
+  .icon-btn{background:none;border:none;cursor:pointer;color:var(--charcoal); display:flex;}
+  @media (max-width:860px){ .nav-links{display:none;} }
+
+  /* Hero */
+  .hero{max-width:var(--max); margin:0 auto; padding:64px 32px 88px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  .hero h1{font-size:clamp(38px,4.8vw,60px); line-height:1.08; margin:16px 0 20px;}
+  .hero h1 em{font-style:italic; color:var(--rose-deep); font-weight:500;}
+  .hero p{font-size:17px; max-width:48ch; color:#5a4b40; margin-bottom:30px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-art{position:relative;}
+  .hero-art svg{width:100%; height:auto;}
+
+  /* Category strip - like tins on a shelf */
+  .cat-strip{background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .cat-grid{max-width:var(--max); margin:0 auto; padding:36px 32px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .cat-item{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; padding:14px; border-radius:16px; transition:background .2s ease;}
+  .cat-item:hover{background:rgba(0,155,119,.1);}
+  .cat-item .ic{width:44px;height:44px;color:var(--sage);}
+  .cat-item span{font-weight:700; font-size:14px;}
+  @media (max-width:700px){ .cat-grid{grid-template-columns:repeat(2,1fr);} }
+
+  section{padding:88px 0;}
+  .section-head{max-width:620px; margin:0 auto 48px; text-align:center;}
+  .section-head h2{font-size:clamp(28px,3.2vw,38px); margin-top:8px;}
+  .section-head p{color:#5a4b40; margin-top:14px; font-size:15.5px;}
+
+  /* Promise strip */
+  .promise{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .promise-item{background:#009B77; border-radius:20px; padding:32px 26px; border:1px solid var(--line);}
+  .promise-item .ic{width:36px;height:36px;color:#FFFFFF; margin-bottom:14px;}
+  .promise-item h3{font-size:18px; margin-bottom:8px; color:#FFFFFF;}
+  .promise-item p{font-size:14px; color:rgba(255,255,255,.85); margin:0;}
+  @media (max-width:860px){ .promise{grid-template-columns:1fr 1fr;} }
+  @media (max-width:540px){ .promise{grid-template-columns:1fr;} }
+
+  /* Traditional-yet-modern split */
+  .tym{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  .tym-art{position:relative; border-radius:24px; overflow:hidden; aspect-ratio:1/1;}
+  .tym-art img{width:100%; height:100%; object-fit:cover; display:block;}
+  .tym-art svg{width:100%; height:auto;}
+  .tym-copy .eyebrow{margin-bottom:12px; display:block;}
+  .tym-copy h2{font-size:clamp(26px,3vw,34px); margin-bottom:18px;}
+  .tym-copy p{color:#5a4b40; font-size:15.5px; margin-bottom:16px;}
+  .tym-list{list-style:none; padding:0; margin:24px 0 0; display:flex; flex-direction:column; gap:14px;}
+  .tym-list li{display:flex; gap:12px; align-items:flex-start; font-size:14.5px;}
+  .tym-list .check{width:20px;height:20px;flex:none; margin-top:2px; color:var(--sage-deep);}
+  @media (max-width:900px){ .tym{grid-template-columns:1fr;} .tym-art{order:-1; max-width:380px; margin:0 auto;} }
+
+  /* Products */
+  .prod-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .card{background:#009B77; border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; transition:box-shadow .2s ease, transform .2s ease;}
+  .card:hover{transform:translateY(-4px); box-shadow:0 16px 30px -20px rgba(58,48,42,.35);}
+  .card-art{aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; position:relative; background-size:cover; background-position:center;}
+  .card-art.has-photo::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(58,48,42,0) 60%, rgba(58,48,42,.35) 100%);}
+  .card-art svg{width:56%; height:56%; position:relative; z-index:1;}
+  .card-body{padding:18px 20px 22px;}
+  .card-tag{font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--turmeric);}
+  .card h4{font-size:17px; margin:8px 0 6px; color:#FFFFFF;}
+  .card .price{font-weight:700; color:#FFFFFF; font-size:15px;}
+  @media (max-width:900px){ .prod-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .prod-grid{grid-template-columns:1fr;} }
+
+  /* GI Table Runner (signature) */
+  .runner{background:var(--charcoal); color:var(--cream); padding:96px 0;}
+  .runner .section-head p{color:rgba(245,234,214,.72);}
+  .runner .eyebrow{color:var(--turmeric);}
+  .runner-strip{
+    display:flex; gap:0; overflow-x:auto; padding:8px 32px 8px;
+    scroll-snap-type:x mandatory; max-width:var(--max); margin:0 auto;
+  }
+  .runner-strip::-webkit-scrollbar{height:6px;}
+  .runner-strip::-webkit-scrollbar-thumb{background:rgba(245,234,214,.25); border-radius:4px;}
+  .tag-card{
+    min-width:230px; scroll-snap-align:start; margin-right:20px;
+    background:rgba(245,234,214,.06); border:1px dashed rgba(245,234,214,.3);
+    border-radius:14px; padding:22px 20px; position:relative;
+  }
+  .tag-card::before{
+    content:''; position:absolute; top:-6px; left:20px; width:12px; height:12px;
+    background:var(--turmeric); border-radius:50%;
+  }
+  .tag-card .gi-no{font-size:11px; color:var(--turmeric); font-weight:700; letter-spacing:.05em;}
+  .tag-card h4{font-size:18px; margin:10px 0 6px; color:var(--cream);}
+  .tag-card p{font-size:13px; color:rgba(245,234,214,.65); margin:0;}
+
+  /* Testimonials */
+  .testi-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .t-card{background:#009B77; border:1px solid var(--line); border-radius:20px; padding:28px;}
+  .t-card p{font-size:15px; color:#FFFFFF; margin:0 0 18px;}
+  .t-who{display:flex; align-items:center; gap:12px;}
+  .t-avatar{width:38px;height:38px;border-radius:50%; background:var(--rose); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; color:var(--cream); font-weight:700; font-size:14px;}
+  .t-who strong{display:block; font-size:14px; color:#FFFFFF;}
+  .t-who span{font-size:12.5px; color:rgba(255,255,255,.75);}
+  @media (max-width:760px){ .testi-grid{grid-template-columns:1fr;} }
+
+  /* Newsletter */
+  .news{background:var(--sage-deep); color:var(--cream); border-radius:28px; margin:0 32px; max-width:calc(var(--max) - 64px);}
+  @media (min-width:1180px){ .news{margin:0 auto;} }
+  .news-inner{display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; padding:52px 48px;}
+  .news h2{font-size:clamp(22px,2.6vw,28px); max-width:380px;}
+  .news p{color:rgba(245,234,214,.75); margin-top:8px; font-size:14px;}
+  .news form{display:flex; max-width:360px; width:100%; background:rgba(245,234,214,.12); border-radius:100px; padding:5px;}
+  .news input{flex:1; padding:11px 16px; border:none; background:transparent; color:var(--cream); font-family:'Karla'; font-size:14px;}
+  .news input::placeholder{color:rgba(245,234,214,.55);}
+  .news input:focus{outline:none;}
+  .news button{background:var(--turmeric); color:var(--charcoal); border:none; border-radius:100px; padding:0 22px; font-weight:700; cursor:pointer; font-size:14px;}
+
+  /* Blog */
+  .blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .b-card{background:#009B77; border:1px solid var(--line); border-radius:20px; overflow:hidden; transition:box-shadow .2s ease, transform .2s ease;}
+  .b-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px -20px rgba(58,48,42,.35);}
+  .b-art{aspect-ratio:16/10; display:flex; align-items:center; justify-content:center;}
+  .b-art svg{width:34%; height:34%;}
+  .b-body{padding:20px 22px 24px;}
+  .b-date{font-size:11.5px; font-weight:700; color:var(--turmeric); text-transform:uppercase; letter-spacing:.06em;}
+  .b-body h4{font-size:17px; margin:10px 0 8px; line-height:1.3; color:#FFFFFF;}
+  .b-body p{font-size:13.5px; color:rgba(255,255,255,.85); margin:0 0 14px;}
+  .b-link{font-size:13px; font-weight:700; color:#FFFFFF; border-bottom:1.5px solid #FFFFFF; padding-bottom:1px;}
+  @media (max-width:860px){ .blog-grid{grid-template-columns:1fr;} }
+
+  /* Popular Products (secondary scroll strip) */
+  .pop-scroll{display:flex; gap:20px; overflow-x:auto; padding:6px 32px 10px; scroll-snap-type:x mandatory;}
+  .pop-scroll::-webkit-scrollbar{height:6px;}
+  .pop-scroll::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+  .pop-card{min-width:180px; scroll-snap-align:start; background:#009B77; border:1px solid var(--line); border-radius:18px; overflow:hidden; text-align:center;}
+  .pop-photo{aspect-ratio:1/1; background-size:cover; background-position:center; position:relative;}
+  .pop-photo::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(31,46,41,0) 55%, rgba(31,46,41,.4) 100%);}
+  .pop-body{padding:16px 14px 18px;}
+  .pop-card .ic{width:38px;height:38px;color:#FFFFFF; margin:0 auto 12px;}
+  .pop-card h4{font-size:15px; margin:0 0 4px; color:#FFFFFF;}
+  .pop-card span{font-size:13px; color:rgba(255,255,255,.85); font-weight:600;}
+
+  /* Partners */
+  .partners-strip{display:flex; flex-wrap:wrap; gap:18px; justify-content:center;}
+  .partner-badge{
+    display:flex; align-items:center; gap:10px; padding:14px 22px;
+    background:#009B77; border:1px solid var(--line); border-radius:100px;
+    font-weight:700; font-size:14px; color:#FFFFFF;
+  }
+  .partner-badge svg{width:20px;height:20px; color:#FFFFFF;}
+
+  /* Location */
+  .location{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .loc-copy h2{font-size:clamp(26px,3vw,32px); margin-bottom:16px;}
+  .loc-copy p{color:#4a5a3c; font-size:15px; margin-bottom:10px;}
+  .loc-list{list-style:none; padding:0; margin:22px 0 0; display:flex; flex-direction:column; gap:12px; font-size:14.5px;}
+  .loc-list li{display:flex; gap:12px; align-items:flex-start;}
+  .loc-list svg{width:20px;height:20px; flex:none; color:var(--sage-deep); margin-top:1px;}
+  .loc-map{background:#009B77; border:1px solid var(--line); border-radius:24px; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .loc-map svg{width:100%; height:100%;}
+  @media (max-width:860px){ .location{grid-template-columns:1fr;} .loc-map{order:-1;} }
+
+  /* Footer */
+  footer{padding:64px 0 32px; font-size:14px;}
+  .f-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;}
+  .f-grid h5{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--rose-deep); margin-bottom:16px;}
+  .f-grid ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; color:#5a4b40;}
+  .f-grid ul a:hover{color:var(--charcoal);}
+  .f-addr{color:#5a4b40; line-height:1.6; max-width:26ch;}
+  .f-bottom{border-top:1px solid var(--line); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; color:#7a6a5a; font-size:13px;}
+  @media (max-width:760px){ .f-grid{grid-template-columns:1fr 1fr;} }
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;} }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr; padding-top:44px;} .hero-art{order:-1; max-width:360px; margin:0 auto;} }
+</style>
+</head>
+<body>
+
+<div class="announce">Free delivery across India · <a href="#contact">See details</a></div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#C97B5D"/><path d="M16 8c4 0 6 3 6 7 0 5-3 9-6 9s-6-4-6-9c0-4 2-7 6-7z" fill="#F5EAD6"/><path d="M16 8v16" stroke="#C97B5D" stroke-width="1.2"/></svg>
+      Roots
+    </a>
+    <ul class="nav-links">
+      <li><a href="#origin">Our Origin</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#process">Our Process</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#journal">Journal</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+      <button class="icon-btn" aria-label="Cart"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.4 12.4a2 2 0 002 1.6h8.2a2 2 0 002-1.6L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:60px;">
+    <div>
+      <span class="eyebrow">A family table, grown wider</span>
+      <h1>Food that remembers <em>where</em> it's from.</h1>
+      <p>We bring home oils, flours, spices and dry fruits from the exact Indian regions they've always belonged to — many carrying the country's own Geographical Indication recognition — so what reaches your table is not just natural, but provably, traceably authentic.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn btn-primary">Set the table</a>
+        <a href="#origin" class="btn btn-ghost">See where it's from</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 380">
+        <ellipse cx="220" cy="330" rx="190" ry="18" fill="#3A302A" opacity="0.06"/>
+        <!-- woven runner -->
+        <rect x="60" y="140" width="320" height="150" rx="14" fill="#EFE0C4" stroke="#C97B5D" stroke-width="1.5" stroke-dasharray="2 6"/>
+        <!-- jar -->
+        <g transform="translate(120,90)">
+          <rect x="0" y="30" width="70" height="90" rx="10" fill="#C97B5D"/>
+          <rect x="10" y="10" width="50" height="26" rx="6" fill="#D6A339"/>
+          <rect x="14" y="0" width="42" height="14" rx="4" fill="#7C8A63"/>
+        </g>
+        <!-- sack -->
+        <g transform="translate(230,110)">
+          <path d="M5 20 Q0 90 30 105 Q60 90 55 20 Q30 0 5 20Z" fill="#D6A339"/>
+          <path d="M12 20 Q30 8 48 20" stroke="#3A302A" stroke-width="2" fill="none" opacity="0.3"/>
+        </g>
+        <!-- pestle bowl -->
+        <g transform="translate(160,210)">
+          <ellipse cx="40" cy="45" rx="45" ry="14" fill="#7C8A63"/>
+          <path d="M0 45 Q0 20 40 20 Q80 20 80 45" fill="none" stroke="#5F6E49" stroke-width="3"/>
+          <rect x="65" y="-15" width="12" height="55" rx="6" fill="#A8603F" transform="rotate(18 71 12)"/>
+        </g>
+        <text x="220" y="345" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="15" fill="#3A302A" opacity="0.55">a table set with real origins</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- CATEGORY STRIP -->
+  <div class="cat-strip">
+    <div class="cat-grid">
+      <a class="cat-item" href="#shop">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2h8l-1 6h-6z"/><path d="M6 8h12l1 12a2 2 0 01-2 2H7a2 2 0 01-2-2z"/></svg>
+        <span>Cold-Pressed Oils</span>
+      </a>
+      <a class="cat-item" href="#shop">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c0-6 3-9 8-9s8 3 8 9"/><path d="M4 20h16"/><path d="M12 11V4"/></svg>
+        <span>Stone-Ground Flour</span>
+      </a>
+      <a class="cat-item" href="#shop">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="8" ry="5"/><path d="M6 12c0-4 2-8 6-8s6 4 6 8"/></svg>
+        <span>Dry Fruits</span>
+      </a>
+      <a class="cat-item" href="#shop">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v6"/><circle cx="12" cy="14" r="7"/></svg>
+        <span>Masale &amp; Spice</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PROMISE -->
+  <section id="origin">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>Four quiet promises, kept every batch</h2>
+    </div>
+    <div class="wrap">
+      <div class="promise reveal">
+        <div class="promise-item">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c-4 6-8 9-8 13a8 8 0 0016 0c0-4-4-7-8-13z"/></svg>
+          <h3>Sourced from origin</h3>
+          <p>We travel to the exact districts where each ingredient naturally grows best — not the nearest wholesale market.</p>
+        </div>
+        <div class="promise-item">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          <h3>Traditional, timed by hand</h3>
+          <p>Cold-pressing and stone-grinding at the pace the ingredient asks for, not the pace a machine prefers.</p>
+        </div>
+        <div class="promise-item">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7z"/></svg>
+          <h3>No chemicals, ever</h3>
+          <p>Nothing added to extend a shelf life at the expense of your family's health.</p>
+        </div>
+        <div class="promise-item">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21c4-6 12-6 16 0"/><circle cx="12" cy="8" r="4"/></svg>
+          <h3>Rooted in culture</h3>
+          <p>Every jar carries a region's own way of doing things — the way it's always meant love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADITIONAL YET MODERN -->
+  <section id="process" style="background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="tym">
+        <div class="tym-copy reveal">
+          <span class="eyebrow">Traditional method, modern care</span>
+          <h2>Old hands, new hygiene.</h2>
+          <p>The methods are the ones our grandparents would recognise — cold-pressing with stone and wood, sun-drying, hand-sorting. What's changed is what happens around them: batch testing, sealed cold-chain packaging, and lab checks before anything leaves for your kitchen.</p>
+          <p>We didn't modernise the process. We modernised the promise behind it.</p>
+          <ul class="tym-list">
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Every batch lab-tested for purity before packing</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Cold-pressed and stone-ground — no heat, no shortcuts</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Sealed within hours of processing, not weeks</li>
+          </ul>
+        </div>
+        <div class="tym-art reveal">
+          <img src="https://images.unsplash.com/photo-1768729340731-85e386e62529?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Elderly hands grinding spices in a traditional mortar and pestle">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section id="shop">
+    <div class="section-head reveal">
+      <span class="eyebrow">From our best kitchens</span>
+      <h2>Recipes passed down, brought back to your table</h2>
+      <p>Made with authentic Indian ingredients, the way they were meant to taste — and safe enough for the youngest and eldest at your table.</p>
+    </div>
+    <div class="wrap">
+      <div class="prod-grid reveal">
+        <div class="card">
+          <div class="card-art has-photo" style="background-image:url('https://images.unsplash.com/photo-1768689033119-c3ac1e437d20?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Golden cold-pressed oil pouring from a spout"></div>
+          <div class="card-body">
+            <span class="card-tag">Kerala coast · Cold-Pressed</span>
+            <h4>Coconut Oil</h4>
+            <span class="price">₹255.00</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-art has-photo" style="background-image:url('https://images.unsplash.com/photo-1758524151962-00518785b26c?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Oil being poured into a wooden bowl of nuts"></div>
+          <div class="card-body">
+            <span class="card-tag">Kashmir · Hand-Sorted</span>
+            <h4>Almond Oil</h4>
+            <span class="price">₹360.00</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-art has-photo" style="background-image:url('https://images.unsplash.com/photo-1701191310584-3f319e0e6c59?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="A glass jar filled with whole cloves"></div>
+          <div class="card-body">
+            <span class="card-tag">Kerala · Sun-Dried</span>
+            <h4>Cloves</h4>
+            <span class="price">₹260.00</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-art has-photo" style="background-image:url('https://images.unsplash.com/photo-1768729339998-909158957162?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Grain and flour on a large green leaf"></div>
+          <div class="card-body">
+            <span class="card-tag">Karnataka hills · Stone-Ground</span>
+            <h4>Ragi Atta</h4>
+            <span class="price">₹125.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR PRODUCTS -->
+  <section style="background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="section-head reveal">
+      <span class="eyebrow">Popular right now</span>
+      <h2>What most families reorder</h2>
+      <p>The staples that quietly become a weekly habit once they're in your kitchen.</p>
+    </div>
+    <div class="pop-scroll reveal">
+      <div class="pop-card">
+        <div class="pop-photo" style="background:#009B77; display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8" stroke-opacity=".5"/></svg>
+        </div>
+        <div class="pop-body">
+          <h4>Roasted Sunflower Seed</h4>
+          <span>₹85.00</span>
+        </div>
+      </div>
+      <div class="pop-card">
+        <div class="pop-photo" style="background:#009B77; display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4"><ellipse cx="12" cy="12" rx="7" ry="10"/></svg>
+        </div>
+        <div class="pop-body">
+          <h4>Stuffed Dry Fruit Dates</h4>
+          <span>₹1,029.00</span>
+        </div>
+      </div>
+      <div class="pop-card">
+        <div class="pop-photo" style="background:#009B77; display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="pop-body">
+          <h4>Himalayan Salt Pepper Makhana</h4>
+          <span>₹185.00</span>
+        </div>
+      </div>
+      <div class="pop-card">
+        <div class="pop-photo" style="background:#009B77; display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4"><ellipse cx="12" cy="12" rx="8" ry="5"/></svg>
+        </div>
+        <div class="pop-body">
+          <h4>Roasted Mong Jor</h4>
+          <span>₹165.00</span>
+        </div>
+      </div>
+      <div class="pop-card">
+        <div class="pop-photo" style="background:#009B77; display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6" stroke-opacity=".5"/></svg>
+        </div>
+        <div class="pop-body">
+          <h4>Roasted Watermelon Seed</h4>
+          <span>₹175.00</span>
+        </div>
+      </div>
+      <div class="pop-card">
+        <div class="pop-photo" style="background:#009B77; display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke-opacity=".4"/></svg>
+        </div>
+        <div class="pop-body">
+          <h4>Amarnath Cookies</h4>
+          <span>₹185.00</span>
+        </div>
+      </div>
+      <div class="pop-card">
+        <div class="pop-photo" style="background:#009B77; display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4"><ellipse cx="12" cy="12" rx="7" ry="9"/></svg>
+        </div>
+        <div class="pop-body">
+          <h4>Roasted Hing Jeera Peanut</h4>
+          <span>₹125.00</span>
+        </div>
+      </div>
+      <div class="pop-card">
+        <div class="pop-photo" style="background:#009B77; display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4"><path d="M4 20c0-6 3-9 8-9s8 3 8 9"/><path d="M4 20h16"/></svg>
+        </div>
+        <div class="pop-body">
+          <h4>Roasted Jowar Puff Masala</h4>
+          <span>₹130.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="stories">
+    <div class="section-head reveal">
+      <span class="eyebrow">Stories from homes like yours</span>
+      <h2>It's not just food, it's a memory</h2>
+    </div>
+    <div class="wrap">
+      <div class="testi-grid reveal">
+        <div class="t-card">
+          <p>"It felt like I had gone back to my nani's kitchen — the aroma of the ghee, the softness of the rotis. This is not just traditional food, this is emotion."</p>
+          <div class="t-who"><div class="t-avatar">MJ</div><div><strong>Meera Joshi</strong><span>Pune</span></div></div>
+        </div>
+        <div class="t-card">
+          <p>"I had almost forgotten what real mustard oil tasted like. The sharpness, the fragrance — it instantly took me back to my childhood meals."</p>
+          <div class="t-who"><div class="t-avatar">RS</div><div><strong>Rajiv Sharma</strong><span>Delhi</span></div></div>
+        </div>
+        <div class="t-card">
+          <p>"My mother tasted the jaggery and just smiled. She said, 'this is how it used to be.' That one moment was enough."</p>
+          <div class="t-who"><div class="t-avatar">KP</div><div><strong>Ketan Patel</strong><span>Ahmedabad</span></div></div>
+        </div>
+        <div class="t-card">
+          <p>"There's a certain comfort in knowing your food comes with purity of origin. Every meal now feels lighter, cleaner, and somehow more meaningful."</p>
+          <div class="t-who"><div class="t-avatar">SK</div><div><strong>Sneha Kulkarni</strong><span>Mumbai</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="journal">
+    <div class="section-head reveal">
+      <span class="eyebrow">From the journal</span>
+      <h2>Recipes &amp; stories</h2>
+      <p>Notes on where our ingredients come from, and what to do with them once they're home.</p>
+    </div>
+    <div class="wrap">
+      <div class="blog-grid reveal">
+        <div class="b-card">
+          <div class="b-art" style="background:#E7C9B3;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A8603F" stroke-width="1.4"><path d="M4 21c4-6 12-6 16 0"/><circle cx="12" cy="8" r="4"/></svg>
+          </div>
+          <div class="b-body">
+            <span class="b-date">Sep 20, 2024</span>
+            <h4>The cultural story behind our ingredients</h4>
+            <p>Every ingredient we use carries a deeper meaning — a story of tradition and heritage passed down through generations.</p>
+            <a class="b-link" href="#">Read more →</a>
+          </div>
+        </div>
+        <div class="b-card">
+          <div class="b-art" style="background:#CBD1AE;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5F6E49" stroke-width="1.4"><path d="M4 20c0-6 3-9 8-9s8 3 8 9"/><path d="M4 20h16"/><path d="M12 11V4"/></svg>
+          </div>
+          <div class="b-body">
+            <span class="b-date">Sep 20, 2024</span>
+            <h4>Rediscovering ancient grains for modern living</h4>
+            <p>In a fast-paced world where convenience wins, many people are turning back to their roots — literally.</p>
+            <a class="b-link" href="#">Read more →</a>
+          </div>
+        </div>
+        <div class="b-card">
+          <div class="b-art" style="background:#F0D9A8;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A8603F" stroke-width="1.4"><path d="M12 3v6"/><circle cx="12" cy="14" r="7"/></svg>
+          </div>
+          <div class="b-body">
+            <span class="b-date">Sep 20, 2024</span>
+            <h4>Millet: the super grain you didn't know you needed</h4>
+            <p>While dietary trends spotlight quinoa and chia, one ancient grain deserves far more attention.</p>
+            <a class="b-link" href="#">Read more →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section style="padding-top:0;">
+    <div class="news reveal">
+      <div class="news-inner">
+        <div>
+          <h2>One origin story in your inbox, every month.</h2>
+          <p>No spam — just the region, the family, and the process behind what you're eating.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+          <input type="email" placeholder="you@email.com" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="wrap">
+      <div class="location">
+        <div class="loc-copy reveal">
+          <span class="eyebrow">Where we're based</span>
+          <h2>Rooted in Indore, sourced across India</h2>
+          <p>Our home base sits in Indore, Madhya Pradesh — close enough to the country's central trade routes to reach spice, oil and grain regions in every direction without losing a day in transit.</p>
+          <ul class="loc-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Mahalaxmi Nagar, 333 MR1, Dhiraj Nagar Main Rd, Indore, Madhya Pradesh 452010</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mon–Sat, 10am–7pm IST</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h4l2 5-2.5 1.5a11 11 0 005 5L13 14l5 2v4a2 2 0 01-2 2C9 22 2 15 2 7a2 2 0 012-2z"/></svg> Free delivery across India on prepaid orders</li>
+          </ul>
+        </div>
+        <div class="loc-map reveal" aria-hidden="true">
+          <svg viewBox="0 0 400 300">
+            <rect width="400" height="300" fill="#009B77"/>
+            <path d="M0 220 Q100 190 200 210 T400 200 V300 H0 Z" fill="#00B588"/>
+            <circle cx="200" cy="140" r="10" fill="#FFFFFF"/>
+            <path d="M200 150 L200 175" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="200" cy="140" r="18" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="2 5"/>
+            <text x="200" y="200" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="16" fill="#FFFFFF">Indore</text>
+            <text x="200" y="220" text-anchor="middle" font-family="Karla" font-size="11" fill="rgba(255,255,255,.8)">Madhya Pradesh, India</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section style="background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="section-head reveal">
+      <span class="eyebrow">Working alongside us</span>
+      <h2>Our partners</h2>
+      <p>The growers, labs and delivery networks that make "traditional yet modern" actually possible.</p>
+    </div>
+    <div class="wrap">
+      <div class="partners-strip reveal">
+        <div class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c-4 6-8 9-8 13a8 8 0 0016 0c0-4-4-7-8-13z"/></svg> Regional Farmer Collectives</div>
+        <div class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Independent Quality-Testing Labs</div>
+        <div class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h4l2 5-2.5 1.5a11 11 0 005 5L13 14l5 2v4a2 2 0 01-2 2C9 22 2 15 2 7a2 2 0 012-2z"/></svg> Pan-India Cold-Chain Logistics</div>
+        <div class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg> Local Packaging Artisans</div>
+      </div>
+      <p style="text-align:center; font-size:13px; color:#7a8a6a; margin-top:24px;">Placeholder partner categories — swap in your actual partner names and logos once confirmed.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#C97B5D"/><path d="M16 8c4 0 6 3 6 7 0 5-3 9-6 9s-6-4-6-9c0-4 2-7 6-7z" fill="#F5EAD6"/></svg>
+          Roots
+        </a>
+        <p class="f-addr" style="margin-top:16px;">Mahalaxmi Nagar, 333 MR1, Dhiraj Nagar Main Rd, Indore, Madhya Pradesh 452010</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#shop">Cold-Pressed Oils</a></li>
+          <li><a href="#shop">Stone-Ground Flour</a></li>
+          <li><a href="#shop">Dry Fruits</a></li>
+          <li><a href="#shop">Masale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#origin">Our Origin</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#stories">Stories</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Policies</h5>
+        <ul>
+          <li><a href="#">Refund policy</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of service</a></li>
+          <li><a href="#">Shipping policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Roots Right From The Origin</span>
+      <span>Facebook · Instagram</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
