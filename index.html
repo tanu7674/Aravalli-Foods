@@ -100,6 +100,13 @@
   .faq summary:after{content:"+"; color:var(--rose-deep); font-size:24px; line-height:1;}
   .faq details[open] summary:after{content:"–";}
   .faq details p{margin:0 0 18px; color:#3A4A40; font-size:15.5px; line-height:1.65;}
+  .range-wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  .range-cat{font-family:'Source Serif 4',serif; color:var(--sage-deep); font-size:24px; margin:34px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line);}
+  .range-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:20px;}
+  .range-grid .pop-card{min-width:0;}
+  .range-grid .pop-photo{background-size:165%; background-position:50% 54%;}
+  .range-grid .ask-btn{margin-top:10px;}
+  .mock{background-size:138% !important; background-position:50% 56% !important;}
   .tagline{font-family:'Source Serif 4',serif; font-style:italic; font-size:21px; color:var(--rose-deep); margin:-6px 0 14px; letter-spacing:.01em;}
   .logo svg{height:76px; width:auto; display:block;}
   footer .logo svg{height:96px;}
@@ -341,6 +348,7 @@
     <ul class="nav-links">
       <li><a href="#origin">Our Origin</a></li>
       <li><a href="#shop">Shop</a></li>
+      <li><a href="#range">Full range</a></li>
       <li><a href="#process">Our Process</a></li>
       <li><a href="#stories">Stories</a></li>
       <li><a href="#journal">Journal</a></li>
@@ -489,7 +497,7 @@
     <div class="wrap">
       <div class="prod-grid reveal">
         <div class="card">
-          <div class="card-art has-photo" style="background-image:url('images/ghee.jpg'), url('https://images.unsplash.com/photo-1573812461383-e5f8b759d12e?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Reference photo: a jar of ghee with a spoon"></div>
+          <div class="card-art has-photo mock" style="background-image:url('images/ghee.jpg'), url('https://images.unsplash.com/photo-1573812461383-e5f8b759d12e?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Reference photo: a jar of ghee with a spoon"></div>
           <div class="card-body">
             <span class="card-tag">Pure A2 cow milk</span>
             <h4>Natural Ghee</h4>
@@ -499,7 +507,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-art has-photo" style="background-image:url('images/mustard-oil.jpg'), url('https://images.unsplash.com/photo-1621958180509-74e9a29b3758?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Reference photo: golden oil in a glass bottle"></div>
+          <div class="card-art has-photo mock" style="background-image:url('images/mustard-oil.jpg'), url('https://images.unsplash.com/photo-1621958180509-74e9a29b3758?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Reference photo: golden oil in a glass bottle"></div>
           <div class="card-body">
             <span class="card-tag">Cold-Pressed</span>
             <h4>Mustard Oil</h4>
@@ -509,7 +517,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-art has-photo" style="background-image:url('images/jaggery.jpg'), url('https://images.unsplash.com/photo-1788238025855-55581a2ed354?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Reference photo: pieces of jaggery on a plate"></div>
+          <div class="card-art has-photo mock" style="background-image:url('images/jaggery.jpg'), url('https://images.unsplash.com/photo-1788238025855-55581a2ed354?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Reference photo: pieces of jaggery on a plate"></div>
           <div class="card-body">
             <span class="card-tag">Pure &amp; unmixed</span>
             <h4>Jaggery</h4>
@@ -519,7 +527,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-art has-photo" style="background-image:url('images/coconut-oil.jpg'), url('https://images.unsplash.com/photo-1588413333412-82148535db53?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="White coconut oil in a glass jar with a wooden spoon"></div>
+          <div class="card-art has-photo mock" style="background-image:url('images/coconut-oil.jpg'), url('https://images.unsplash.com/photo-1588413333412-82148535db53?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="White coconut oil in a glass jar with a wooden spoon"></div>
           <div class="card-body">
             <span class="card-tag">Cold-Pressed</span>
             <h4>Coconut Oil</h4>
@@ -528,7 +536,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-art has-photo" style="background-image:url('images/almond-oil.jpg'), url('https://images.unsplash.com/photo-1671493228689-754b0f200c84?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Reference photo: amber glass bottle of oil"></div>
+          <div class="card-art has-photo mock" style="background-image:url('images/almond-oil.jpg'), url('https://images.unsplash.com/photo-1671493228689-754b0f200c84?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Reference photo: amber glass bottle of oil"></div>
           <div class="card-body">
             <span class="card-tag">Cold-Pressed</span>
             <h4>Almond Oil</h4>
@@ -537,7 +545,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-art has-photo" style="background-image:url('images/cloves.jpg'), url('https://images.unsplash.com/photo-1701191310584-3f319e0e6c59?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="A glass jar filled with whole cloves"></div>
+          <div class="card-art has-photo mock" style="background-image:url('images/cloves.jpg'), url('https://images.unsplash.com/photo-1701191310584-3f319e0e6c59?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="A glass jar filled with whole cloves"></div>
           <div class="card-body">
             <span class="card-tag">Sourced from origin</span>
             <h4>Cloves</h4>
@@ -546,7 +554,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-art has-photo" style="background-image:url('images/ragi-atta.jpg'), url('https://images.unsplash.com/photo-1768729339998-909158957162?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Grain and flour on a large green leaf"></div>
+          <div class="card-art has-photo mock" style="background-image:url('images/ragi-atta.jpg'), url('https://images.unsplash.com/photo-1768729339998-909158957162?fm=jpg&q=80&w=800&auto=format&fit=crop');" role="img" aria-label="Grain and flour on a large green leaf"></div>
           <div class="card-body">
             <span class="card-tag">Traditionally processed</span>
             <h4>Ragi Atta</h4>
@@ -567,7 +575,7 @@
     </div>
     <div class="pop-scroll reveal">
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-sunflower-seed.jpg'), url('https://images.unsplash.com/photo-1760544140120-bd64261f455a?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Roasted sunflower seeds"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-sunflower-seed.jpg'), url('https://images.unsplash.com/photo-1760544140120-bd64261f455a?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Roasted sunflower seeds"></div>
         <div class="pop-body">
           <h4>Roasted Sunflower Seed</h4>
           <span>₹85.00</span>
@@ -575,7 +583,7 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-dates.jpg'), url('https://images.unsplash.com/photo-1774857247287-d68599847107?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="A pile of dried dates"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-dates.jpg'), url('https://images.unsplash.com/photo-1774857247287-d68599847107?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="A pile of dried dates"></div>
         <div class="pop-body">
           <h4>Stuffed Dry Fruit Dates</h4>
           <span>₹1,029.00</span>
@@ -583,7 +591,7 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-makhana.jpg'), url('https://images.unsplash.com/photo-1710421576768-ff985fa63b60?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: makhana (fox nuts)"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-makhana.jpg'), url('https://images.unsplash.com/photo-1710421576768-ff985fa63b60?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: makhana (fox nuts)"></div>
         <div class="pop-body">
           <h4>Himalayan Salt Pepper Makhana</h4>
           <span>₹185.00</span>
@@ -591,7 +599,7 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-mong-jor.jpg'), url('https://images.unsplash.com/photo-1702041357314-db5826c96f04?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: yellow moong lentils"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-mong-jor.jpg'), url('https://images.unsplash.com/photo-1702041357314-db5826c96f04?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: yellow moong lentils"></div>
         <div class="pop-body">
           <h4>Roasted Mong Jor</h4>
           <span>₹165.00</span>
@@ -599,7 +607,7 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-watermelon-seed.jpg'), url('https://images.unsplash.com/photo-1784043436569-06d43ed0a58f?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: dried melon-family seeds"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-watermelon-seed.jpg'), url('https://images.unsplash.com/photo-1784043436569-06d43ed0a58f?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: dried melon-family seeds"></div>
         <div class="pop-body">
           <h4>Roasted Watermelon Seed</h4>
           <span>₹175.00</span>
@@ -607,7 +615,7 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-amarnath-cookies.jpg'), url('https://images.unsplash.com/photo-1597733153203-a54d0fbc47de?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: brown cookies"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-amarnath-cookies.jpg'), url('https://images.unsplash.com/photo-1597733153203-a54d0fbc47de?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: brown cookies"></div>
         <div class="pop-body">
           <h4>Amarnath Cookies</h4>
           <span>₹185.00</span>
@@ -615,7 +623,7 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-peanut.jpg'), url('https://images.unsplash.com/photo-1791187455706-6a407eec77d8?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Roasted peanuts"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-peanut.jpg'), url('https://images.unsplash.com/photo-1791187455706-6a407eec77d8?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Roasted peanuts"></div>
         <div class="pop-body">
           <h4>Roasted Hing Jeera Peanut</h4>
           <span>₹125.00</span>
@@ -623,7 +631,7 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-jowar-puff.jpg'), url('https://images.unsplash.com/photo-1792130910504-a5226d9a98ab?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: jowar (sorghum) grain in a clay pot"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-jowar-puff.jpg'), url('https://images.unsplash.com/photo-1792130910504-a5226d9a98ab?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Reference photo: jowar (sorghum) grain in a clay pot"></div>
         <div class="pop-body">
           <h4>Roasted Jowar Puff Masala</h4>
           <span>₹130.00</span>
@@ -631,7 +639,7 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-almonds.jpg'), url('https://images.unsplash.com/photo-1772986800050-5b1f24d1760a?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="A pile of raw almonds"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-almonds.jpg'), url('https://images.unsplash.com/photo-1772986800050-5b1f24d1760a?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="A pile of raw almonds"></div>
         <div class="pop-body">
           <h4>Almonds</h4>
           <span>₹395.00</span>
@@ -639,13 +647,67 @@
         </div>
       </div>
       <div class="pop-card">
-        <div class="pop-photo" style="background-image:url('images/pop-apricot.jpg'), url('https://images.unsplash.com/photo-1784043436919-28fd8e17ff3c?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Golden dried apricots"></div>
+        <div class="pop-photo mock" style="background-image:url('images/pop-apricot.jpg'), url('https://images.unsplash.com/photo-1784043436919-28fd8e17ff3c?fm=jpg&q=80&w=600&auto=format&fit=crop');" role="img" aria-label="Golden dried apricots"></div>
         <div class="pop-body">
           <h4>Apricot</h4>
           <span>₹240.00</span>
             <button type="button" class="add-btn" data-name="Apricot" data-price="240">Add to cart</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- FULL RANGE -->
+  <section id="range">
+    <div class="section-head reveal">
+      <span class="eyebrow">The full range</span>
+      <h2>Everything on our shelf</h2>
+      <p>Oils, spices, pickle, dry fruits and roasted snacks, all sourced from the origin and processed the traditional way.</p>
+    </div>
+    <div class="range-wrap">
+    <h3 class="range-cat">Cold-Pressed Oils</h3>
+    <div class="range-grid">
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-groundnut-oil.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Groundnut Oil"></div><div class="pop-body"><h4>Groundnut Oil</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-sunflower-oil.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Sunflower Oil"></div><div class="pop-body"><h4>Sunflower Oil</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-sesame-oil.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Sesame Oil"></div><div class="pop-body"><h4>Sesame Oil</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+    </div>
+    <h3 class="range-cat">Whole Spices &amp; Masala</h3>
+    <div class="range-grid">
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-nimadi-mirch.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Whole Nimadi Mirch"></div><div class="pop-body"><h4>Whole Nimadi Mirch</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-black-pepper.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Black Pepper"></div><div class="pop-body"><h4>Black Pepper</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-elachi.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Elachi (Cardamom)"></div><div class="pop-body"><h4>Elachi (Cardamom)</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-coriander-powder.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Coriander Powder"></div><div class="pop-body"><h4>Coriander Powder</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-haldi-powder.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Haldi Powder"></div><div class="pop-body"><h4>Haldi Powder</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+    </div>
+    <h3 class="range-cat">Pickle</h3>
+    <div class="range-grid">
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-mango-pickle.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Mango Pickle"></div><div class="pop-body"><h4>Mango Pickle</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+    </div>
+    <h3 class="range-cat">Dry Fruits &amp; Dates</h3>
+    <div class="range-grid">
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-cashew.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Cashew"></div><div class="pop-body"><h4>Cashew</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-kalmi-dates.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Kalmi Dates"></div><div class="pop-body"><h4>Kalmi Dates</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-mix-dry-fruit-seeds.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Mix Dry Fruit Seeds"></div><div class="pop-body"><h4>Mix Dry Fruit Seeds</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+    </div>
+    <h3 class="range-cat">Roasted Snacks &amp; Millets</h3>
+    <div class="range-grid">
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-chocolate-oats-cookies.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Chocolate Oats Cookies"></div><div class="pop-body"><h4>Chocolate Oats Cookies</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-falhari.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Falhari"></div><div class="pop-body"><h4>Falhari</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-gur-chana.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Gur Chana"></div><div class="pop-body"><h4>Gur Chana</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-gur-saunf.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Gur Saunf"></div><div class="pop-body"><h4>Gur Saunf</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-gur-soyabeen.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Gur Soyabeen"></div><div class="pop-body"><h4>Gur Soyabeen</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-gur-til-peanuts.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Gur Til Peanuts"></div><div class="pop-body"><h4>Gur Til Peanuts</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-chana-jor.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Chana Jor"></div><div class="pop-body"><h4>Roasted Chana Jor</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-kabuli-chana-masala.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Kabuli Chana Masala"></div><div class="pop-body"><h4>Roasted Kabuli Chana Masala</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-cashew-salted.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Cashew Salted"></div><div class="pop-body"><h4>Roasted Cashew Salted</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-salted-peanut.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Salted Peanut"></div><div class="pop-body"><h4>Roasted Salted Peanut</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-chat-masala-makhana.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Chat Masala Makhana"></div><div class="pop-body"><h4>Roasted Chat Masala Makhana</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-haldi-ghee-makhana.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Haldi Ghee Makhana"></div><div class="pop-body"><h4>Roasted Haldi Ghee Makhana</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-pudina-makhana.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Pudina Makhana"></div><div class="pop-body"><h4>Roasted Pudina Makhana</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-green-mong.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Green Mong"></div><div class="pop-body"><h4>Roasted Green Mong</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-masala-almond.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Masala Almond"></div><div class="pop-body"><h4>Roasted Masala Almond</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+      <div class="pop-card"><div class="pop-photo mock" style="background-image:url('images/r-roasted-tangy-tomato-makhana.jpg');" role="img" aria-label="AravalliFoods labelled glass jar: Roasted Tangy Tomato Makhana"></div><div class="pop-body"><h4>Roasted Tangy Tomato Makhana</h4><a class="ask-btn" href="#feedback">Ask for price</a></div></div>
+    </div>
     </div>
   </section>
 
@@ -844,6 +906,7 @@
           <li>Mon–Sat, 10am–7pm IST</li>
           <li>Order on WhatsApp, delivery confirmed with you</li>
           <li><a href="#location">Find us in Prayagraj</a></li>
+          <li><a href="#range">Full range</a></li>
           <li><a href="#faq">Questions &amp; answers</a></li>
         </ul>
       </div>
